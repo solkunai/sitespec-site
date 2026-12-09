@@ -128,7 +128,7 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(p) { return '£' + (p / 100).toFixed(2); }
   function find(slug) { return PRODUCTS.filter(function (p) { return p.slug === slug; })[0]; }
-  function img(p, i) { return 'img/' + p.imgs[i || 0]; }
+  function img(p, i) { var f = p.imgs[i || 0]; return /^https?:\/\//.test(f) ? f : 'img/' + f; }
   function priceHTML(p) { return p.price == null ? '<div class="pp tbc">Price coming soon</div>' : '<div class="pp">' + money(p.price) + '</div>'; }
   function href(p) { return 'product.html?p=' + encodeURIComponent(p.slug); }
 
