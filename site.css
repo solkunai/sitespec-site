@@ -366,3 +366,9 @@ form.search{position:relative}
 .sg-all:hover{background:#FFF4EC}
 .sg-none{padding:16px;color:var(--muted);font-size:15px}.sg-none a{color:#C2410C;text-decoration:underline}
 @media(max-width:900px){.mob-search .sugg{left:0;right:0;width:auto;min-width:0}}
+.team-card .more{display:none}
+@media (max-width:620px){
+.team-grid .team-card p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.team-grid .team-card p.clamp.open{display:block;-webkit-line-clamp:unset}
+.team-grid .team-card .more{display:block;grid-column:1 / -1;grid-row:4;justify-self:start;margin-top:6px;padding:0;border:0;background:none;color:#C2410C;font:800 14px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+}
