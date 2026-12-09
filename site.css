@@ -309,7 +309,7 @@ h1,h2,h3{margin:0}
 .mp-foot{padding:24px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:8px}
 .mp-foot a{color:#C2410C;font-weight:600}
 /* team page */
-.team-grid{display:flex;flex-direction:column;gap:24px;max-width:900px;margin:0 auto;padding:48px var(--pad) 24px}
+.team-grid{display:flex;flex-direction:column;gap:24px;max-width:1100px;margin:0 auto;padding:48px var(--pad) 24px}
 .team-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;align-items:stretch}
 .team-card .ph-img{flex:0 0 240px;min-height:240px;background:var(--navy);display:flex;align-items:center;justify-content:center;color:var(--orange);font:800 72px 'Barlow Condensed',sans-serif}
 .team-card .tb{padding:28px 30px;display:flex;flex-direction:column;justify-content:center;flex:1}
@@ -383,3 +383,8 @@ h1,h2,h3{margin:0}
 .mp-feature a small{display:block;margin-top:4px;color:#B4BCC8;font:500 14px Barlow,sans-serif}
 .mp-feature a i{position:absolute;top:14px;right:14px;padding:2px 8px;border-radius:4px;background:var(--orange);color:var(--navy);font:800 12px 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase}
 .mp-feature a:hover{background:#273246}
+
+.team-grid .team-card{width:74%}
+.team-grid .team-card:nth-child(even){margin-left:auto;flex-direction:row-reverse}
+@media (max-width:900px){.team-grid .team-card{width:100%}.team-grid .team-card:nth-child(even){flex-direction:row}}
+@media (max-width:620px){.team-grid .team-card,.team-grid .team-card:nth-child(even){flex-direction:column}}
