@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en-GB"><head>
-<script src="/gate.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build your kit | SITESPEC</title>
+<script src="/gate.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build your workwear | SITESPEC</title>
 <link rel="icon" href="img/favicon.png">
 <link rel="canonical" href="https://sitespecworkwear.com/build.html">
-<meta name="description" content="Build your SITESPEC kit: dress the mannequin in liners, tops, jackets and joggers, spin it around and add the whole outfit to your cart.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="SITESPEC"><meta property="og:title" content="Build your kit | SITESPEC"><meta property="og:description" content="Dress the mannequin, spin it around and add your whole kit to the cart."><meta property="og:image" content="https://sitespecworkwear.com/img/og-image.png">
+<meta name="description" content="Build your SITESPEC workwear: dress the mannequin in liners, tops, jackets and joggers, spin it around and add the whole outfit to your cart.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SITESPEC"><meta property="og:title" content="Build your workwear | SITESPEC"><meta property="og:description" content="Dress the mannequin, spin it around and add your whole outfit to the cart."><meta property="og:image" content="https://sitespecworkwear.com/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=202612091425">
+<link rel="stylesheet" href="site.css?v=202612091430">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="site-header"></div>
 <main id="main">
 <div class="page-head">
-<h1>Build your kit</h1>
-<p class="bk-sub">Pick a piece and it goes straight on. Drag the mannequin to spin it, then add your whole kit to the cart.</p>
+<h1>Build your workwear</h1>
+<p class="bk-sub">Pick a piece and it goes straight on. Drag the mannequin to spin it, then add your whole outfit to the cart.</p>
 </div>
 <section class="bk">
 <div class="bk-view">
@@ -43,7 +43,7 @@
 </section>
 </main>
 <div id="site-footer"></div>
-<script src="site.js?v=202612091425"></script>
+<script src="site.js?v=202612091430"></script>
 <script>
 document.addEventListener('sitespec:ready', function () {
   var S = window.SITESPEC, $ = function (s) { return document.querySelector(s); };
@@ -186,9 +186,9 @@ document.addEventListener('sitespec:ready', function () {
       return '<li><span class="n">' + S.esc(p.name) + '</span>' + sel + '<span class="p">' + priceText(p) + '</span><button type="button" class="x" data-k="' + k + '" aria-label="Remove ' + S.esc(p.name) + '">&times;</button></li>';
     }).join('');
     var can = slots.some(function (k) { return S.find(worn[k]).price != null; });
-    $('#sum').innerHTML = '<h2>Your kit</h2><ul>' + rows + '</ul><div class="bk-tot"><span>Total' + (unpriced ? ' (priced items)' : '') + '</span><b>' + S.money(total) + '</b></div>' +
+    $('#sum').innerHTML = '<h2>Your workwear</h2><ul>' + rows + '</ul><div class="bk-tot"><span>Total' + (unpriced ? ' (priced items)' : '') + '</span><b>' + S.money(total) + '</b></div>' +
       (unpriced ? '<p class="bk-pn">' + unpriced + ' piece' + (unpriced > 1 ? 's are' : ' is') + ' not priced yet, so ' + (unpriced > 1 ? 'they' : 'it') + " won't be added to the cart.</p>" : '') +
-      '<button type="button" class="btn bk-add" id="addAll"' + (can ? '' : ' disabled') + '>Add kit to cart</button>';
+      '<button type="button" class="btn bk-add" id="addAll"' + (can ? '' : ' disabled') + '>Add all to cart</button>';
     [].forEach.call($('#sum').querySelectorAll('select'), function (s) { s.onchange = function () { sizes[s.dataset.s] = s.value; }; });
     [].forEach.call($('#sum').querySelectorAll('.x'), function (b) { b.onclick = function () { delete worn[b.dataset.k]; refresh(); }; });
     var a = $('#addAll'); if (a) a.onclick = function () {
