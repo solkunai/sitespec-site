@@ -196,7 +196,7 @@
       '<button class="icon-btn menu-btn show" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mpanel">' + ICON.menu + '</button>' +
       '<a class="logo" href="index.html" aria-label="SITESPEC home"><img src="img/sitespec-logo-horizontal.png" alt="SITESPEC technical workwear, headliners and PPE liners"></a>' +
       '<nav class="nav" id="mainNav" aria-label="Main">' +
-      nl('Shop all', 'shop.html', 'all') + '<a href="build.html" class="nav-build">Build your workwear</a><a href="our-story.html">Our story</a><a href="team.html">Meet the team</a><a href="contact.html">Contact us</a><a href="faq.html">FAQ</a></nav>' +
+      nl('Shop all', 'shop.html', 'all') + '<a href="our-story.html">Our story</a><a href="team.html">Meet the team</a><a href="contact.html">Contact us</a><a href="faq.html">FAQ</a></nav>' +
       '<div class="hdr-actions">' + searchForm('d') +
       '<button class="icon-btn search-btn" id="searchBtn" aria-label="Search" aria-expanded="false">' + ICON.search + '</button>' +
       '<button class="icon-btn show" id="cartBtn" aria-label="Open cart">' + ICON.cart + '<span class="badge" id="badge" hidden>0</span></button>' +
@@ -206,7 +206,7 @@
     if (f) f.innerHTML =
       '<footer class="ftr"><div class="ftr-top"><div class="ftr-brand"><img src="img/sitespec-logo-horizontal-white-transparent.png" alt="SITESPEC"><p>Technical workwear, headliners &amp; PPE liners. Designed in Scotland.</p>' +
       '<form class="ftr-nl" id="ftNl" novalidate><label for="ftNlEmail">Get apparel drops &amp; winter offers</label><div><input id="ftNlEmail" type="email" placeholder="Your email" maxlength="320" autocomplete="email" required><button type="submit">Sign up</button></div><small>We only email SITESPEC news. Unsubscribe any time. See our <a href="privacy.html">Privacy notice</a>.</small><p id="ftNlMsg" role="status"></p></form></div>' +
-      '<div class="ftr-col"><b>Shop</b><a href="build.html">Build your workwear</a><a href="shop.html?cat=liners">PPE liners</a><a href="shop.html?cat=jackets">Jackets &amp; bodywarmers</a><a href="shop.html?cat=tops">Hi-vis tops</a><a href="shop.html?cat=joggers">Joggers</a><a href="shop.html?cat=reflective">Black reflective</a><a href="shop.html?cat=hats">Hats</a></div>' +
+      '<div class="ftr-col"><b>Shop</b><a href="shop.html?cat=liners">PPE liners</a><a href="shop.html?cat=jackets">Jackets &amp; bodywarmers</a><a href="shop.html?cat=tops">Hi-vis tops</a><a href="shop.html?cat=joggers">Joggers</a><a href="shop.html?cat=reflective">Black reflective</a><a href="shop.html?cat=hats">Hats</a></div>' +
       '<div class="ftr-col"><b>Help</b><a href="delivery.html">Delivery</a><a href="returns.html">Returns</a><a href="size-guide.html">Size guide</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>' +
       '<div class="ftr-col"><b>SITESPEC</b><a href="our-story.html">Our story</a><a href="team.html">Meet the team</a><a href="newsletter.html">Newsletter</a><a href="https://www.instagram.com/sitespecworkwear/" target="_blank" rel="noopener">Instagram</a><a href="terms.html">Terms</a></div></div>' +
       '<div class="ftr-bot"><span>© SITESPEC. All rights reserved. &nbsp;<a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <a href="terms.html">Terms</a></span><span>@sitespecworkwear</span></div></footer>';
@@ -215,7 +215,6 @@
     var catLinks = [['Shop all', 'shop.html']].concat(Object.keys(CATS).map(function (k) { return [CATS[k], 'shop.html?cat=' + k]; }));
     var d = document.createElement('div');
     d.innerHTML = '<div class="ov" id="mov"></div><aside class="mpanel" id="mpanel" aria-label="Menu" aria-hidden="true"><div class="mp-head"><img src="img/sitespec-logo-horizontal-white-transparent.png" alt="SITESPEC"><button class="mp-x" id="mpClose" aria-label="Close menu">&times;</button></div>' +
-      '<div class="mp-feature"><a href="build.html"><i>New</i><b>Build your workwear</b><small>Dress the mannequin, spin it, add it all to your cart</small></a></div>' +
       mp('Shop', catLinks) +
       mp('SITESPEC', [['Our story', 'our-story.html'], ['Meet the team', 'team.html'], ['Contact us', 'contact.html'], ['Newsletter', 'newsletter.html']]) +
       mp('Help', [['Delivery', 'delivery.html'], ['Returns', 'returns.html'], ['Size guide', 'size-guide.html'], ['FAQ', 'faq.html']]) +
