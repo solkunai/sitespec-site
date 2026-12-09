@@ -204,7 +204,8 @@
 
     var f = $('#site-footer');
     if (f) f.innerHTML =
-      '<footer class="ftr"><div class="ftr-top"><div class="ftr-brand"><img src="img/sitespec-logo-horizontal-white-transparent.png" alt="SITESPEC"><p>Technical workwear, headliners &amp; PPE liners. Designed in Scotland.</p></div>' +
+      '<footer class="ftr"><div class="ftr-top"><div class="ftr-brand"><img src="img/sitespec-logo-horizontal-white-transparent.png" alt="SITESPEC"><p>Technical workwear, headliners &amp; PPE liners. Designed in Scotland.</p>' +
+      '<form class="ftr-nl" id="ftNl" novalidate><label for="ftNlEmail">Get kit drops &amp; winter offers</label><div><input id="ftNlEmail" type="email" placeholder="Your email" maxlength="320" autocomplete="email" required><button type="submit">Sign up</button></div><small>We only email SITESPEC news. Unsubscribe any time. See our <a href="privacy.html">Privacy notice</a>.</small><p id="ftNlMsg" role="status"></p></form></div>' +
       '<div class="ftr-col"><b>Shop</b><a href="build.html">Build your kit</a><a href="shop.html?cat=liners">PPE liners</a><a href="shop.html?cat=jackets">Jackets &amp; bodywarmers</a><a href="shop.html?cat=tops">Hi-vis tops</a><a href="shop.html?cat=joggers">Joggers</a><a href="shop.html?cat=reflective">Black reflective</a><a href="shop.html?cat=hats">Hats</a></div>' +
       '<div class="ftr-col"><b>Help</b><a href="delivery.html">Delivery</a><a href="returns.html">Returns</a><a href="size-guide.html">Size guide</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>' +
       '<div class="ftr-col"><b>SITESPEC</b><a href="our-story.html">Our story</a><a href="team.html">Meet the team</a><a href="newsletter.html">Newsletter</a><a href="https://www.instagram.com/sitespecworkwear/" target="_blank" rel="noopener">Instagram</a><a href="terms.html">Terms</a></div></div>' +
@@ -221,6 +222,18 @@
       '<div class="mp-foot"><a href="https://www.instagram.com/sitespecworkwear/" target="_blank" rel="noopener">Instagram @sitespecworkwear</a><span><a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <a href="terms.html">Terms</a></span></div></aside>' +
       '<div class="ov" id="ov"></div><aside class="drawer" id="drawer" role="dialog" aria-label="Shopping cart" aria-hidden="true"></aside><div class="toast" id="toast" role="status"></div>';
     while (d.firstChild) document.body.appendChild(d.firstChild);
+
+    var ftn = document.getElementById('ftNl');
+    if (ftn) ftn.onsubmit = function (e) {
+      e.preventDefault();
+      var em = document.getElementById('ftNlEmail').value.trim(), m = document.getElementById('ftNlMsg');
+      if (!/^\S+@\S+\.\S+$/.test(em)) { m.textContent = 'Please enter a valid email address.'; return; }
+      supabaseInsert('newsletter_subscribers', { email: em }).then(function (r) {
+        if (r.ok || r.duplicate) { m.textContent = 'Thanks, you\'re on the list.'; document.getElementById('ftNlEmail').value = ''; }
+        else if (r.notConfigured) { m.textContent = 'Sign-up isn\'t connected yet. Check back soon.'; }
+        else { m.textContent = 'Sorry, something went wrong. Please try again.'; }
+      });
+    };
 
     function setMenu(o) { $('#mpanel').classList.toggle('open', o); $('#mov').classList.toggle('open', o); $('#mpanel').setAttribute('aria-hidden', !o); $('#menuBtn').setAttribute('aria-expanded', o); }
     $('#menuBtn').onclick = function () { setMenu(!$('#mpanel').classList.contains('open')); };

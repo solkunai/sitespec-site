@@ -388,3 +388,13 @@ h1,h2,h3{margin:0}
 .team-grid .team-card:nth-child(even){margin-left:auto;flex-direction:row-reverse}
 @media (max-width:900px){.team-grid .team-card{width:100%}.team-grid .team-card:nth-child(even){flex-direction:row}}
 @media (max-width:620px){.team-grid .team-card,.team-grid .team-card:nth-child(even){flex-direction:column}}
+
+.ftr-nl{margin-top:6px;max-width:340px}
+.ftr-nl label{display:block;margin-bottom:8px;color:#fff;font:800 17px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.ftr-nl div{display:flex;gap:8px}
+.ftr-nl input{flex:1;min-width:0;height:46px;padding:0 12px;border:2px solid #3B4A61;border-radius:6px;background:#0F1520;color:#fff;font:500 15px Barlow,sans-serif}
+.ftr-nl input:focus{outline:none;border-color:var(--orange)}
+.ftr-nl button{height:46px;padding:0 18px;border:0;border-radius:6px;background:var(--orange);color:var(--navy);font:800 17px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.ftr-nl small{display:block;margin-top:8px;color:#97A1B0;font-size:12px;line-height:1.4}.ftr-nl small a{color:#C9D0DA;text-decoration:underline}
+.ftr-nl p{margin:6px 0 0;font-size:14px;font-weight:600;color:#fff;max-width:none}
+.news-consent{flex-basis:100%;margin:0;font-size:13px;opacity:.85}.news-consent a{text-decoration:underline}
