@@ -240,6 +240,61 @@
     $('#mov').onclick = function () { setMenu(false); };
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
     $('#searchBtn').onclick = function () { var o = $('#mobSearch').classList.toggle('open'); this.setAttribute('aria-expanded', o); if (o) $('#q-m').focus(); };
+    // ---- Search suggestions: type a few letters and matching products appear under the box ----
+    function hl(text, terms) {
+      var out = esc(text);
+      terms.forEach(function (t) { if (!t) return; out = out.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); });
+      return out;
+    }
+    function suggestFor(term) {
+      var terms = term.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!terms.length || term.trim().length < 2) return [];
+      var scored = [];
+      PRODUCTS.forEach(function (p) {
+        var name = p.name.toLowerCase(), hay = (p.name + ' ' + (CATS[p.cat] || '') + ' ' + (p.colour || '')).toLowerCase(), score = 0, ok = true;
+        terms.forEach(function (t) {
+          if (hay.indexOf(t) < 0) { ok = false; return; }
+          score += name.split(/[\s,\/()-]+/).some(function (w) { return w.indexOf(t) === 0; }) ? 3 : (name.indexOf(t) > -1 ? 2 : 1);
+        });
+        if (ok) scored.push({ p: p, s: score });
+      });
+      scored.sort(function (a, b) { return b.s - a.s; });
+      return scored.slice(0, 6).map(function (x) { return x.p; });
+    }
+    function attachSuggest(form) {
+      var input = form.querySelector('input'), box = document.createElement('div'), uid = 'sg-' + Math.random().toString(36).slice(2, 7), items = [], active = -1;
+      box.className = 'sugg'; box.id = uid; box.setAttribute('role', 'listbox'); box.hidden = true;
+      form.appendChild(box);
+      input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-controls', uid); input.setAttribute('aria-expanded', 'false'); input.setAttribute('autocomplete', 'off');
+      function close() { box.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; input.removeAttribute('aria-activedescendant'); }
+      function mark() {
+        [].forEach.call(box.querySelectorAll('.sg-i'), function (el, i) { el.classList.toggle('on', i === active); el.setAttribute('aria-selected', i === active); });
+        if (active >= 0) input.setAttribute('aria-activedescendant', uid + '-' + active); else input.removeAttribute('aria-activedescendant');
+      }
+      function render() {
+        var term = input.value.trim(), terms = term.toLowerCase().split(/\s+/);
+        items = suggestFor(term); active = -1;
+        if (term.length < 2) { close(); return; }
+        if (!items.length) { box.innerHTML = '<div class="sg-none">No matches for &ldquo;' + esc(term) + '&rdquo;. <a href="shop.html">Browse all workwear</a></div>'; }
+        else {
+          box.innerHTML = items.map(function (p, i) {
+            return '<a class="sg-i" role="option" id="' + uid + '-' + i + '" href="' + href(p) + '"><img src="' + img(p) + '" alt="" loading="lazy"><span class="sg-t"><b>' + hl(p.name, terms) + '</b><small>' + esc(CATS[p.cat] || '') + (p.price == null ? ' &middot; Price coming soon' : ' &middot; ' + money(p.price)) + '</small></span></a>';
+          }).join('') + '<a class="sg-all" href="shop.html?q=' + encodeURIComponent(term) + '">See all results for &ldquo;' + esc(term) + '&rdquo;</a>';
+        }
+        box.hidden = false; input.setAttribute('aria-expanded', 'true');
+      }
+      input.addEventListener('input', render);
+      input.addEventListener('focus', function () { if (input.value.trim().length >= 2) render(); });
+      input.addEventListener('keydown', function (e) {
+        if (box.hidden) return;
+        if (e.key === 'ArrowDown') { e.preventDefault(); if (items.length) { active = (active + 1) % items.length; mark(); } }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); if (items.length) { active = (active - 1 + items.length) % items.length; mark(); } }
+        else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); location.href = href(items[active]); }
+        else if (e.key === 'Escape') { close(); }
+      });
+      document.addEventListener('click', function (e) { if (!form.contains(e.target)) close(); });
+    }
+    [].forEach.call(document.querySelectorAll('form.search'), attachSuggest);
     $('#cartBtn').onclick = openCart;
     $('#ov').onclick = closeCart;
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCart(); });
